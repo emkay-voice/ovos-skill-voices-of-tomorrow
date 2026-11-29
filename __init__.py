@@ -40,7 +40,11 @@ class FeedFetchError(Exception):
     """Raised when the podcast feed could not be fetched or parsed."""
 
 
-FEED_URL = "https://365tomorrows.com/category/voices-of-tomorrow/feed"
+FEED_URL = "https://365tomorrows.com/category/voices-of-tomorrow/feed/"
+# 365tomorrows.com turns away python-requests' own User-Agent (403), so the
+# skill says who it is
+FEED_HEADERS = {"User-Agent": "ovos-skill-voices-of-tomorrow "
+                              "(+https://github.com/emkay-voice/ovos-skill-voices-of-tomorrow)"}
 # a handful of new episodes a year (sporadic, not daily, by design - see
 # README) - no need to check more often than once a day
 INDEX_CACHE_TTL = 60 * 60 * 24
@@ -131,7 +135,7 @@ class VoicesOfTomorrowSkill(OVOSCommonPlaybackSkill):
         <enclosure> (the playable audio URL) instead of the linked
         article page."""
         try:
-            r = requests.get(FEED_URL, timeout=10)
+            r = requests.get(FEED_URL, headers=FEED_HEADERS, timeout=10)
             r.raise_for_status()
         except requests.RequestException as e:
             raise FeedFetchError(f"could not fetch {FEED_URL}: {e}") from e

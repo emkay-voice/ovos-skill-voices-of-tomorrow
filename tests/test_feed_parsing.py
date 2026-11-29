@@ -85,3 +85,16 @@ def test_fetch_episodes_no_usable_items_raises(skill, monkeypatch):
 
     with pytest.raises(FeedFetchError):
         skill.fetch_episodes()
+
+
+def test_fetch_says_who_it_is(skill, monkeypatch):
+    """365tomorrows.com answers python-requests' own User-Agent with 403."""
+    seen = {}
+
+    def get(url, **kw):
+        seen.update(kw.get("headers") or {})
+        return _fake_response(SAMPLE_FEED)
+    monkeypatch.setattr(requests, "get", get)
+    skill.fetch_episodes()
+    assert "ovos-skill-voices-of-tomorrow" in seen.get("User-Agent", "")
+
