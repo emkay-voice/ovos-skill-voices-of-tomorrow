@@ -33,6 +33,7 @@ test = ["pytest"]
 Homepage = "https://github.com/emkay-voice/ovos-skill-voices-of-tomorrow"
 Issues = "https://github.com/emkay-voice/ovos-skill-voices-of-tomorrow/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-voices-of-tomorrow/main/ui/icon.png"
 
 [project.entry-points."opm.skill"]
 "ovos-skill-voices-of-tomorrow.emkay-voice" = "ovos_skill_voices_of_tomorrow:VoicesOfTomorrowSkill"
