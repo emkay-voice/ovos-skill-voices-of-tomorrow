@@ -1,4 +1,4 @@
-# <img src='ui/icon.png' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> Voices of Tomorrow
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-voices-of-tomorrow/main/ui/icon.png' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> Voices of Tomorrow
 
 An **OCP** (ovos-common-play) skill - plays pre-recorded audio readings
 of [365tomorrows.com](https://365tomorrows.com) flash fiction stories.
