@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 LOCALE_DIR = Path(__file__).resolve().parents[1] / "locale"
-EXPECTED_LANGS = ["en-us", "da-dk", "de-de", "es-es", "fr-fr", "it-it",
-                   "nl-nl", "pt-pt", "sv-se", "nb-no"]
+EXPECTED_LANGS = ["en-US", "da-DK", "de-DE", "es-ES", "fr-FR", "it-IT",
+                   "nl-NL", "pt-PT", "sv-SE", "nb-NO"]
 
 
 def test_all_ten_languages_present():
