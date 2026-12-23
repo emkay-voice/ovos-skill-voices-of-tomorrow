@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 LOCALE_DIR = Path(__file__).resolve().parents[1] / "locale"
+#: other languages come one file at a time from OVOS Localize, so they may be partial
 EXPECTED_LANGS = ["en-US", "da-DK", "de-DE", "es-ES", "fr-FR", "it-IT",
                    "nl-NL", "pt-PT", "sv-SE", "nb-NO"]
 
 
 def test_all_ten_languages_present():
     actual = {p.name for p in LOCALE_DIR.iterdir() if p.is_dir()}
-    assert actual == set(EXPECTED_LANGS)
+    assert set(EXPECTED_LANGS) <= actual
 
 
 @pytest.mark.parametrize("lang", EXPECTED_LANGS)
